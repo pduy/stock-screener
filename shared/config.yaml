@@ -1,0 +1,967 @@
+# Stock Screener Configuration
+
+# Approximate trailing P/E ratios for common holdings.
+# Used when Yahoo Finance .info API is rate-limited (429 errors).
+# These are best-effort approximations and should be updated periodically.
+# When the live API works, live P/E values take priority.
+known_pe:
+  # Mega-cap Tech
+  AAPL: 33.0
+  MSFT: 36.0
+  GOOGL: 22.0
+  AMZN: 35.0
+  META: 27.0
+  NVDA: 42.0
+  TSM: 22.0
+  # Finance
+  JPM: 13.0
+  BAC: 14.0
+  GS: 16.0
+  V: 32.0
+  MA: 35.0
+  BLK: 23.0
+  MS: 16.0
+  SCHW: 19.0
+  C: 11.0
+  AXP: 19.0
+  PGR: 16.0
+  MMC: 25.0
+  SPGI: 35.0
+  AIG: 11.0
+  CB: 17.0
+  ICE: 26.0
+  MCO: 35.0
+  AON: 27.0
+  BRK-B: 10.0
+  WFC: 13.0
+  STT: 13.0
+  HIG: 13.0
+  RJF: 15.0
+  # Healthcare
+  UNH: 22.0
+  JNJ: 16.0
+  LLY: 70.0
+  PFE: 15.0
+  MRK: 15.0
+  ABT: 20.0
+  TMO: 32.0
+  MDT: 18.0
+  DHR: 28.0
+  BMY: 15.0
+  AMGN: 17.0
+  CI: 13.0
+  HUM: 18.0
+  CVS: 12.0
+  GILD: 12.0
+  VRTX: 28.0
+  REGN: 20.0
+  ZTS: 25.0
+  ISRG: 55.0
+  ELV: 16.0
+  # Consumer
+  WMT: 38.0
+  COST: 55.0
+  MCD: 27.0
+  NKE: 22.0
+  KO: 26.0
+  PEP: 25.0
+  PG: 28.0
+  PM: 18.0
+  MO: 9.0
+  MDLZ: 21.0
+  CL: 26.0
+  SBUX: 30.0
+  TGT: 18.0
+  LOW: 22.0
+  HD: 25.0
+  CMG: 50.0
+  BKNG: 25.0
+  LULU: 22.0
+  TJX: 25.0
+  ORLY: 28.0
+  AZO: 20.0
+  ROST: 25.0
+  DLTR: 22.0
+  YUM: 24.0
+  DIS: 18.0
+  NFLX: 48.0
+  CRM: 45.0
+  ADBE: 32.0
+  INTC: 22.0
+  AMD: 28.0
+  F: 7.0
+  GM: 7.0
+  RCL: 18.0
+  ULTA: 22.0
+  ETSY: 20.0
+  CCL: 15.0
+  # Industrials
+  CAT: 20.0
+  BA: 30.0
+  GE: 22.0
+  UNP: 22.0
+  HON: 22.0
+  RTX: 22.0
+  LHX: 22.0
+  DE: 20.0
+  MMM: 17.0
+  EMR: 21.0
+  ETN: 28.0
+  ITW: 24.0
+  PH: 22.0
+  AME: 28.0
+  GWW: 24.0
+  CMI: 18.0
+  ROK: 26.0
+  GEHC: 25.0
+  AOS: 24.0
+  # Energy
+  XOM: 14.0
+  CVX: 14.0
+  SLB: 16.0
+  EOG: 10.0
+  COP: 12.0
+  OXY: 14.0
+  MPC: 10.0
+  PXD: 10.0
+  VLO: 9.0
+  WMB: 18.0
+  PSX: 13.0
+  FANG: 10.0
+  HES: 10.0
+  OKE: 16.0
+  DVN: 8.0
+  KMI: 18.0
+  HAL: 12.0
+  BKR: 25.0
+  # Utilities
+  NEE: 25.0
+  DUK: 20.0
+  SO: 18.0
+  D: 18.0
+  EXC: 16.0
+  AEP: 22.0
+  SRE: 20.0
+  XEL: 22.0
+  WEC: 22.0
+  AEE: 20.0
+  DTE: 20.0
+  ES: 20.0
+  PEG: 18.0
+  CEG: 25.0
+  ED: 18.0
+  NRG: 15.0
+  CNP: 18.0
+  ATO: 18.0
+  OGE: 16.0
+  # Materials
+  LIN: 28.0
+  APD: 25.0
+  SHW: 35.0
+  ECL: 32.0
+  DD: 22.0
+  NEM: 14.0
+  FCX: 11.0
+  NUE: 13.0
+  VMC: 18.0
+  MLM: 25.0
+  CTVA: 28.0
+  FMC: 22.0
+  IFF: 25.0
+  CE: 18.0
+  ALB: 15.0
+  # Real Estate
+  PLD: 55.0
+  AMT: 45.0
+  EQIX: 65.0
+  SPG: 20.0
+  O: 15.0
+  PSA: 28.0
+  WELL: 18.0
+  DLR: 22.0
+  AVB: 28.0
+  VTR: 14.0
+  EQR: 28.0
+  CCI: 28.0
+  WY: 35.0
+  INVH: 35.0
+  ARE: 40.0
+  HST: 22.0
+  # Semiconductors
+  AVGO: 55.0
+  QCOM: 18.0
+  TXN: 25.0
+  MU: 18.0
+  KLAC: 35.0
+  LRCX: 30.0
+  AMAT: 24.0
+  NXPI: 18.0
+  MRVL: 45.0
+  ON: 18.0
+  SWKS: 25.0
+  MPWR: 55.0
+  ASML: 35.0
+  ARM: 80.0
+  SNPS: 50.0
+  CDNS: 55.0
+  ANET: 30.0
+  FTNT: 42.0
+  SIMO: 12.0
+  # Other key stocks
+  TSLA: 60.0
+  ORCL: 35.0
+  PYPL: 18.0
+  CMCSA: 12.0
+  CSCO: 17.0
+  IBM: 25.0
+  NOW: 120.0
+  ACN: 30.0
+  PANW: 55.0
+  CSGP: 70.0
+  MELI: 65.0
+  BRK-B: 10.0
+  WBA: 10.0
+  MKSI: 30.0
+  PWR: 35.0
+  TRV: 16.0
+  EFX: 18.0
+  PNW: 18.0
+  CLX: 25.0
+  KMB: 22.0
+  GIS: 16.0
+  STZ: 22.0
+  KVUE: 22.0
+  CHD: 28.0
+  BF-B: 20.0
+  SYY: 28.0
+  HRL: 24.0
+  EPC: 20.0
+  ROCK: 25.0
+  IEX: 25.0
+  FNV: 35.0
+  GRMN: 22.0
+  SBNY: 15.0
+  PHM: 10.0
+
+# ETF top holdings for P/E estimation.
+# Weights are approximate (% of portfolio). Only top holdings needed —
+# the estimator cumulates weight until reaching 80%.
+etf_holdings:
+  SPY:
+    - {symbol: AAPL, weight: 6.5}
+    - {symbol: MSFT, weight: 6.0}
+    - {symbol: NVDA, weight: 5.5}
+    - {symbol: AMZN, weight: 4.0}
+    - {symbol: GOOGL, weight: 3.8}
+    - {symbol: META, weight: 2.5}
+    - {symbol: TSLA, weight: 2.0}
+    - {symbol: BRK-B, weight: 1.8}
+    - {symbol: JPM, weight: 1.5}
+    - {symbol: V, weight: 1.3}
+    - {symbol: UNH, weight: 1.2}
+    - {symbol: XOM, weight: 1.1}
+    - {symbol: JNJ, weight: 1.1}
+    - {symbol: PG, weight: 1.0}
+    - {symbol: AVGO, weight: 1.0}
+    - {symbol: MA, weight: 0.9}
+    - {symbol: HD, weight: 0.9}
+    - {symbol: LLY, weight: 0.9}
+    - {symbol: MRK, weight: 0.8}
+    - {symbol: CVX, weight: 0.8}
+    - {symbol: COST, weight: 0.7}
+    - {symbol: ADBE, weight: 0.7}
+    - {symbol: NFLX, weight: 0.7}
+    - {symbol: CRM, weight: 0.7}
+    - {symbol: AMD, weight: 0.7}
+    - {symbol: ORCL, weight: 0.7}
+    - {symbol: INTC, weight: 0.6}
+    - {symbol: WMT, weight: 0.6}
+    - {symbol: BA, weight: 0.6}
+    - {symbol: DIS, weight: 0.5}
+    - {symbol: GS, weight: 0.6}
+    - {symbol: CAT, weight: 0.5}
+    - {symbol: NKE, weight: 0.5}
+    - {symbol: MCD, weight: 0.5}
+    - {symbol: PFE, weight: 0.5}
+    - {symbol: IBM, weight: 0.4}
+    - {symbol: DIS, weight: 0.5}
+    - {symbol: CSCO, weight: 0.4}
+  QQQ:
+    - {symbol: AAPL, weight: 8.5}
+    - {symbol: MSFT, weight: 8.0}
+    - {symbol: NVDA, weight: 8.0}
+    - {symbol: AMZN, weight: 5.0}
+    - {symbol: META, weight: 4.5}
+    - {symbol: AVGO, weight: 4.0}
+    - {symbol: GOOGL, weight: 4.0}
+    - {symbol: TSLA, weight: 3.5}
+    - {symbol: AMD, weight: 2.0}
+    - {symbol: ADBE, weight: 2.0}
+    - {symbol: CRM, weight: 2.0}
+    - {symbol: INTC, weight: 1.8}
+    - {symbol: NFLX, weight: 1.5}
+    - {symbol: PYPL, weight: 1.5}
+    - {symbol: CMCSA, weight: 1.5}
+    - {symbol: COST, weight: 1.5}
+    - {symbol: TXN, weight: 1.3}
+    - {symbol: QCOM, weight: 1.2}
+    - {symbol: SBUX, weight: 1.0}
+    - {symbol: MDLZ, weight: 1.0}
+    - {symbol: ORCL, weight: 2.0}
+    - {symbol: CSGP, weight: 1.0}
+    - {symbol: PANW, weight: 1.2}
+    - {symbol: MRVL, weight: 0.8}
+    - {symbol: KLAC, weight: 0.8}
+    - {symbol: LRCX, weight: 0.9}
+    - {symbol: ISRG, weight: 0.8}
+    - {symbol: CDNS, weight: 0.7}
+    - {symbol: SNPS, weight: 0.7}
+    - {symbol: MELI, weight: 0.7}
+  XLF:
+    - {symbol: BRK-B, weight: 12.0}
+    - {symbol: JPM, weight: 10.0}
+    - {symbol: V, weight: 7.0}
+    - {symbol: MA, weight: 6.0}
+    - {symbol: BAC, weight: 5.5}
+    - {symbol: WFC, weight: 4.0}
+    - {symbol: GS, weight: 3.5}
+    - {symbol: BLK, weight: 3.0}
+    - {symbol: MS, weight: 3.0}
+    - {symbol: SCHW, weight: 3.0}
+    - {symbol: C, weight: 2.5}
+    - {symbol: AXP, weight: 2.5}
+    - {symbol: PGR, weight: 2.0}
+    - {symbol: MMC, weight: 2.0}
+    - {symbol: SPGI, weight: 1.8}
+    - {symbol: AIG, weight: 1.5}
+    - {symbol: CB, weight: 1.5}
+    - {symbol: ICE, weight: 1.5}
+    - {symbol: MCO, weight: 1.3}
+    - {symbol: AON, weight: 1.2}
+  XLE:
+    - {symbol: XOM, weight: 22.0}
+    - {symbol: CVX, weight: 15.0}
+    - {symbol: SLB, weight: 5.0}
+    - {symbol: EOG, weight: 4.5}
+    - {symbol: COP, weight: 4.0}
+    - {symbol: OXY, weight: 4.0}
+    - {symbol: MPC, weight: 3.5}
+    - {symbol: PXD, weight: 3.0}
+    - {symbol: VLO, weight: 3.0}
+    - {symbol: WMB, weight: 3.0}
+    - {symbol: PSX, weight: 2.5}
+    - {symbol: FANG, weight: 2.0}
+    - {symbol: HES, weight: 2.0}
+    - {symbol: OKE, weight: 1.5}
+    - {symbol: DVN, weight: 1.5}
+    - {symbol: KMI, weight: 1.5}
+    - {symbol: HAL, weight: 1.5}
+    - {symbol: BKR, weight: 1.0}
+  XLV:
+    - {symbol: UNH, weight: 12.0}
+    - {symbol: LLY, weight: 10.0}
+    - {symbol: JNJ, weight: 8.0}
+    - {symbol: MRK, weight: 6.0}
+    - {symbol: ABT, weight: 5.0}
+    - {symbol: TMO, weight: 4.0}
+    - {symbol: PFE, weight: 3.5}
+    - {symbol: MDT, weight: 3.0}
+    - {symbol: DHR, weight: 3.0}
+    - {symbol: BMY, weight: 2.5}
+    - {symbol: AMGN, weight: 2.5}
+    - {symbol: CI, weight: 2.0}
+    - {symbol: HUM, weight: 2.0}
+    - {symbol: CVS, weight: 2.0}
+    - {symbol: ELV, weight: 2.0}
+    - {symbol: ISRG, weight: 1.5}
+    - {symbol: GILD, weight: 1.5}
+    - {symbol: VRTX, weight: 1.5}
+    - {symbol: REGN, weight: 1.0}
+    - {symbol: ZTS, weight: 2.0}
+  XLK:
+    - {symbol: MSFT, weight: 20.0}
+    - {symbol: AAPL, weight: 18.0}
+    - {symbol: NVDA, weight: 10.0}
+    - {symbol: AVGO, weight: 5.0}
+    - {symbol: ADBE, weight: 4.0}
+    - {symbol: CRM, weight: 3.5}
+    - {symbol: AMD, weight: 3.0}
+    - {symbol: INTC, weight: 2.5}
+    - {symbol: CSCO, weight: 2.5}
+    - {symbol: ACN, weight: 2.5}
+    - {symbol: NOW, weight: 2.0}
+    - {symbol: IBM, weight: 2.0}
+    - {symbol: ORCL, weight: 2.5}
+    - {symbol: PANW, weight: 2.0}
+    - {symbol: QCOM, weight: 2.0}
+    - {symbol: TXN, weight: 1.5}
+    - {symbol: KLAC, weight: 1.5}
+    - {symbol: LRCX, weight: 1.5}
+    - {symbol: MU, weight: 1.5}
+    - {symbol: ANET, weight: 1.0}
+    - {symbol: FTNT, weight: 1.0}
+  XLI:
+    - {symbol: GE, weight: 12.0}
+    - {symbol: CAT, weight: 8.0}
+    - {symbol: UNP, weight: 6.0}
+    - {symbol: HON, weight: 5.5}
+    - {symbol: BA, weight: 5.0}
+    - {symbol: RTX, weight: 5.0}
+    - {symbol: LHX, weight: 4.0}
+    - {symbol: DE, weight: 3.5}
+    - {symbol: MMM, weight: 3.0}
+    - {symbol: EMR, weight: 3.0}
+    - {symbol: ETN, weight: 2.5}
+    - {symbol: ITW, weight: 2.0}
+    - {symbol: PH, weight: 2.0}
+    - {symbol: AME, weight: 2.0}
+    - {symbol: GWW, weight: 1.5}
+    - {symbol: CMI, weight: 2.0}
+    - {symbol: ROK, weight: 2.0}
+    - {symbol: GEHC, weight: 2.0}
+    - {symbol: AOS, weight: 1.0}
+  XLP:
+    - {symbol: WMT, weight: 12.0}
+    - {symbol: COST, weight: 10.0}
+    - {symbol: PG, weight: 9.0}
+    - {symbol: KO, weight: 7.0}
+    - {symbol: PEP, weight: 6.5}
+    - {symbol: PM, weight: 5.0}
+    - {symbol: MO, weight: 4.0}
+    - {symbol: MDLZ, weight: 3.5}
+    - {symbol: CL, weight: 3.0}
+    - {symbol: ED, weight: 2.5}
+    - {symbol: GIS, weight: 2.0}
+    - {symbol: STZ, weight: 2.0}
+    - {symbol: KVUE, weight: 2.5}
+    - {symbol: CHD, weight: 2.0}
+    - {symbol: BF-B, weight: 1.5}
+    - {symbol: SYY, weight: 1.0}
+  XLY:
+    - {symbol: AMZN, weight: 15.0}
+    - {symbol: TSLA, weight: 8.0}
+    - {symbol: HD, weight: 6.0}
+    - {symbol: MCD, weight: 4.5}
+    - {symbol: NKE, weight: 4.0}
+    - {symbol: LOW, weight: 3.5}
+    - {symbol: SBUX, weight: 3.5}
+    - {symbol: TGT, weight: 3.0}
+    - {symbol: BKNG, weight: 3.0}
+    - {symbol: CMG, weight: 2.5}
+    - {symbol: F, weight: 1.5}
+    - {symbol: GM, weight: 1.5}
+    - {symbol: RCL, weight: 1.5}
+    - {symbol: YUM, weight: 1.5}
+    - {symbol: LULU, weight: 1.5}
+    - {symbol: TJX, weight: 1.5}
+    - {symbol: ORLY, weight: 2.0}
+    - {symbol: AZO, weight: 2.0}
+    - {symbol: ROST, weight: 1.5}
+    - {symbol: DLTR, weight: 1.5}
+  XLU:
+    - {symbol: NEE, weight: 12.0}
+    - {symbol: DUK, weight: 8.0}
+    - {symbol: SO, weight: 7.0}
+    - {symbol: D, weight: 5.5}
+    - {symbol: EXC, weight: 5.0}
+    - {symbol: AEP, weight: 4.0}
+    - {symbol: SRE, weight: 4.0}
+    - {symbol: XEL, weight: 3.5}
+    - {symbol: WEC, weight: 3.0}
+    - {symbol: AEE, weight: 2.0}
+    - {symbol: DTE, weight: 2.0}
+    - {symbol: ES, weight: 2.0}
+    - {symbol: PEG, weight: 2.0}
+    - {symbol: CEG, weight: 2.0}
+    - {symbol: ED, weight: 2.0}
+    - {symbol: NRG, weight: 1.5}
+    - {symbol: CNP, weight: 1.5}
+    - {symbol: ATO, weight: 1.5}
+    - {symbol: OGE, weight: 1.0}
+  XLB:
+    - {symbol: LIN, weight: 15.0}
+    - {symbol: APD, weight: 10.0}
+    - {symbol: SHW, weight: 8.0}
+    - {symbol: ECL, weight: 5.0}
+    - {symbol: DD, weight: 4.5}
+    - {symbol: NEM, weight: 4.0}
+    - {symbol: FCX, weight: 4.0}
+    - {symbol: NUE, weight: 3.5}
+    - {symbol: VMC, weight: 3.0}
+    - {symbol: MLM, weight: 3.0}
+    - {symbol: CTVA, weight: 3.0}
+    - {symbol: FMC, weight: 2.0}
+    - {symbol: IFF, weight: 2.0}
+    - {symbol: CE, weight: 1.5}
+    - {symbol: ALB, weight: 1.5}
+  XLRE:
+    - {symbol: PLD, weight: 10.0}
+    - {symbol: AMT, weight: 8.0}
+    - {symbol: EQIX, weight: 6.0}
+    - {symbol: SPG, weight: 5.5}
+    - {symbol: O, weight: 5.0}
+    - {symbol: PSA, weight: 4.0}
+    - {symbol: WELL, weight: 4.0}
+    - {symbol: DLR, weight: 3.5}
+    - {symbol: AVB, weight: 3.0}
+    - {symbol: VTR, weight: 2.5}
+    - {symbol: EQR, weight: 3.0}
+    - {symbol: CCI, weight: 3.0}
+    - {symbol: WY, weight: 2.5}
+    - {symbol: INVH, weight: 2.0}
+    - {symbol: ARE, weight: 2.0}
+    - {symbol: HST, weight: 1.5}
+  IWM:
+    # IWM small-cap: many tiny holdings, direct P/E preferred
+    []
+  DIA:
+    - {symbol: GS, weight: 7.0}
+    - {symbol: MSFT, weight: 6.0}
+    - {symbol: UNH, weight: 5.5}
+    - {symbol: AMGN, weight: 5.0}
+    - {symbol: CAT, weight: 4.5}
+    - {symbol: MCD, weight: 4.0}
+    - {symbol: V, weight: 4.0}
+    - {symbol: HD, weight: 3.5}
+    - {symbol: AXP, weight: 3.5}
+    - {symbol: TRV, weight: 3.0}
+    - {symbol: BA, weight: 3.0}
+    - {symbol: JNJ, weight: 2.8}
+    - {symbol: AIG, weight: 2.5}
+    - {symbol: MRK, weight: 2.5}
+    - {symbol: DIS, weight: 2.0}
+    - {symbol: IBM, weight: 2.0}
+    - {symbol: WMT, weight: 2.0}
+    - {symbol: INTC, weight: 2.0}
+    - {symbol: PFE, weight: 1.8}
+    - {symbol: KO, weight: 1.5}
+    - {symbol: NKE, weight: 2.0}
+    - {symbol: AAPL, weight: 3.0}
+    - {symbol: MMM, weight: 1.5}
+    - {symbol: CSCO, weight: 1.5}
+    - {symbol: CVX, weight: 2.5}
+    - {symbol: PG, weight: 2.0}
+    - {symbol: JPM, weight: 2.5}
+    - {symbol: WBA, weight: 1.0}
+  SMH:
+    - {symbol: NVDA, weight: 18.0}
+    - {symbol: TSM, weight: 12.0}
+    - {symbol: AVGO, weight: 8.0}
+    - {symbol: AMD, weight: 5.0}
+    - {symbol: INTC, weight: 4.5}
+    - {symbol: ASML, weight: 4.0}
+    - {symbol: QCOM, weight: 4.0}
+    - {symbol: TXN, weight: 3.5}
+    - {symbol: MU, weight: 3.0}
+    - {symbol: KLAC, weight: 3.0}
+    - {symbol: LRCX, weight: 3.0}
+    - {symbol: AMAT, weight: 3.0}
+    - {symbol: NXPI, weight: 2.0}
+    - {symbol: MRVL, weight: 2.0}
+    - {symbol: ON, weight: 2.0}
+    - {symbol: SWKS, weight: 1.5}
+    - {symbol: MPWR, weight: 1.5}
+  TLT:
+    # TLT is bond ETF - P/E doesn't apply, skip holdings estimation
+    []
+  GLD:
+    # Gold commodity ETF - P/E doesn't apply
+    []
+
+etfs:
+  # SPDR Sector ETFs
+  sectors:
+    - symbol: XLK
+      name: Technology
+      type: sector
+      description: "Tracks the S&P Technology sector — software, semiconductors, IT services"
+    - symbol: XLF
+      name: Financial
+      type: sector
+      description: "Tracks the S&P Financial sector — banks, insurance, asset managers"
+    - symbol: XLE
+      name: Energy
+      type: sector
+      description: "Tracks the S&P Energy sector — oil & gas exploration, pipelines, refiners"
+    - symbol: XLV
+      name: Health Care
+      type: sector
+      description: "Tracks the S&P Health Care sector — pharma, biotech, health services"
+    - symbol: XLI
+      name: Industrial
+      type: sector
+      description: "Tracks the S&P Industrial sector — aerospace, construction, transportation"
+    - symbol: XLP
+      name: Consumer Staples
+      type: sector
+      description: "Tracks the S&P Consumer Staples sector — food, beverages, household products"
+    - symbol: XLY
+      name: Consumer Discretionary
+      type: sector
+      description: "Tracks the S&P Consumer Discretionary sector — retail, autos, entertainment"
+    - symbol: XLU
+      name: Utilities
+      type: sector
+      description: "Tracks the S&P Utilities sector — electric, gas, water utilities"
+    - symbol: XLB
+      name: Materials
+      type: sector
+      description: "Tracks the S&P Materials sector — chemicals, metals, packaging"
+    - symbol: XLRE
+      name: Real Estate
+      type: sector
+      description: "Tracks the S&P Real Estate sector — REITs, property managers"
+
+  # Major Index ETFs
+  indices:
+    - symbol: SPY
+      name: S&P 500
+      type: index
+      description: "Tracks the S&P 500 — 500 largest US companies, broad market benchmark"
+    - symbol: QQQ
+      name: Nasdaq 100
+      type: index
+      description: "Tracks the Nasdaq 100 — 100 largest non-financial Nasdaq stocks, tech-heavy"
+    - symbol: IWM
+      name: Russell 2000
+      type: index
+      description: "Tracks the Russell 2000 — US small-cap stocks, domestic growth proxy"
+    - symbol: DIA
+      name: Dow Jones
+      type: index
+      description: "Tracks the Dow Jones Industrial Average — 30 large blue-chip stocks"
+
+  # Thematic / Industry ETFs
+  thematic:
+    - symbol: SMH
+      name: Semiconductors
+      type: thematic
+      description: "Tracks semiconductor companies — chipmakers and equipment suppliers"
+    - symbol: SOXX
+      name: Semiconductor Equipment
+      type: thematic
+      description: "Tracks semiconductor equipment and materials companies"
+    - symbol: ICLN
+      name: Clean Energy
+      type: thematic
+      description: "Tracks clean energy companies — solar, wind, grid, efficiency"
+    - symbol: PBW
+      name: Clean Tech
+      type: thematic
+      description: "Tracks clean technology companies — broader green economy"
+    - symbol: TAN
+      name: Solar
+      type: thematic
+      description: "Tracks solar energy companies — manufacturers and installers"
+    - symbol: KBE
+      name: Banking
+      type: thematic
+      description: "Tracks US banking sector — national and regional banks"
+    - symbol: KRE
+      name: Regional Banks
+      type: thematic
+      description: "Tracks US regional banks — sensitive to local economies and rates"
+    - symbol: XOP
+      name: Oil & Gas Exploration
+      type: thematic
+      description: "Tracks oil & gas exploration companies — upstream energy"
+    - symbol: USO
+      name: Crude Oil
+      type: thematic
+      description: "Tracks crude oil futures — commodity price exposure"
+    - symbol: OIH
+      name: Oil Services
+      type: thematic
+      description: "Tracks oilfield services companies — drilling, equipment, support"
+    - symbol: XBI
+      name: Biotech
+      type: thematic
+      description: "Tracks biotech companies — equal-weighted, small to mid-cap focus"
+    - symbol: IBB
+      name: Biotech Large Cap
+      type: thematic
+      description: "Tracks biotech companies — market-weighted, large-cap focus"
+    - symbol: VNQ
+      name: Real Estate (Broad)
+      type: thematic
+      description: "Tracks broad US real estate — REITs across all property types"
+    - symbol: ITA
+      name: Defense & Aerospace
+      type: thematic
+      description: "Tracks defense and aerospace companies — contractors, manufacturers"
+    - symbol: XAR
+      name: Aerospace & Defense
+      type: thematic
+      description: "Tracks aerospace and defense — equal-weighted sector exposure"
+    - symbol: CIBR
+      name: Cybersecurity
+      type: thematic
+      description: "Tracks cybersecurity companies — network security, infrastructure protection"
+    - symbol: HACK
+      name: Cybersecurity Alt
+      type: thematic
+      description: "Tracks cybersecurity companies — alternative cybersecurity index"
+    - symbol: GII
+      name: Infrastructure
+      type: thematic
+      description: "Tracks global infrastructure companies — utilities, transportation, energy"
+    - symbol: PKB
+      name: Construction & Engineering
+      type: thematic
+      description: "Tracks construction and engineering companies — infrastructure build-out"
+
+  # Bond / Fixed Income ETFs
+  bonds:
+    - symbol: TLT
+      name: 20+ Year Treasury
+      type: bond
+      description: "Tracks long-duration US Treasury bonds — sensitive to rate changes"
+    - symbol: AGG
+      name: US Aggregate Bond
+      type: bond
+      description: "Tracks the broad US investment-grade bond market — diversified fixed income"
+    - symbol: HYG
+      name: High Yield Corp
+      type: bond
+      description: "Tracks high-yield corporate bonds — junk bonds, higher risk/return"
+    - symbol: LQD
+      name: Investment Grade Corp
+      type: bond
+      description: "Tracks investment-grade corporate bonds — blue-chip corporate debt"
+
+  # Commodity ETFs
+  commodities:
+    - symbol: GLD
+      name: Gold
+      type: commodity
+      description: "Tracks gold bullion price — inflation hedge and safe haven"
+
+  # International Developed Markets
+  international:
+    - symbol: EWG
+      name: Germany
+      type: international
+      description: "Tracks German equities — largest economy in the Eurozone"
+    - symbol: EWU
+      name: UK
+      type: international
+      description: "Tracks UK equities — financials and energy heavy"
+    - symbol: EWQ
+      name: France
+      type: international
+      description: "Tracks French equities — luxury, energy, and industrials"
+    - symbol: EWC
+      name: Canada
+      type: international
+      description: "Tracks Canadian equities — resource-heavy, linked to commodities"
+    - symbol: EWA
+      name: Australia
+      type: international
+      description: "Tracks Australian equities — mining and financials"
+    - symbol: EWJ
+      name: Japan
+      type: international
+      description: "Tracks Japanese equities — exporters, impacted by yen strength"
+    - symbol: EWS
+      name: Singapore
+      type: international
+      description: "Tracks Singapore equities — financials and real estate"
+    - symbol: ENZL
+      name: New Zealand
+      type: international
+      description: "Tracks New Zealand equities — small developed market"
+    - symbol: EWD
+      name: Sweden
+      type: international
+      description: "Tracks Swedish equities — industrials and tech"
+    - symbol: VGK
+      name: Europe Broad
+      type: international
+      description: "Tracks broad European equities — diversified across EUR/GBP/CHF markets"
+    - symbol: VEA
+      name: Developed ex-US
+      type: international
+      description: "Tracks developed market equities excluding the US — broad international"
+    - symbol: EZU
+      name: Eurozone
+      type: international
+      description: "Tracks Eurozone equities — currency-hedged European exposure"
+
+# VIX Regime Thresholds
+vix:
+  calm: 15
+  elevated: 25
+  high: 35
+  # > 35 = extreme
+
+# P/E Percentile Thresholds
+pe:
+  lookback_years: 5
+  cheap_percentile: 25  # Below this = cheap
+  forward_pe_check: true  # Forward P/E < Trailing P/E
+
+# Fundamental Thresholds (for individual stocks)
+fundamentals:
+  max_debt_equity: 2.0
+  require_positive_fcf: true
+  earnings_surprise_quarters: 2
+
+# Technical Thresholds
+technicals:
+  rsi_period: 14
+  rsi_oversold: 30
+  sma_period: 200
+  volume_spike_multiplier: 2.0
+
+# Scoring Weights
+scoring:
+  vix: 30
+  macro: 15
+  pe_percentile: 25
+  fundamentals: 15
+  technicals: 15
+
+# Cache TTL (seconds)
+cache:
+  prices_ttl: 3600         # 1 hour
+  fundamentals_ttl: 86400  # 24 hours
+  macro_ttl: 86400         # 24 hours
+  pe_ttl: 43200            # 12 hours (P/E changes slowly)
+  holdings_ttl: 86400     # 24 hours
+  info_ttl: 86400          # 24 hours (company info barely changes)
+
+# Individual Stocks Watchlist
+stocks:
+  # Mega-cap Tech
+  - symbol: AAPL
+    name: Apple
+    sector: Technology
+    description: "iPhone, Mac, and services giant. World's largest company by market cap with massive buyback program."
+  - symbol: MSFT
+    name: Microsoft
+    sector: Technology
+    description: "Cloud and enterprise software leader. Azure is #2 cloud platform behind AWS."
+  - symbol: GOOGL
+    name: Alphabet
+    sector: Technology
+    description: "Google parent — search, YouTube, and cloud. Dominant in digital advertising."
+  - symbol: AMZN
+    name: Amazon
+    sector: Technology
+    description: "E-commerce and cloud giant. AWS dominates cloud infrastructure market."
+  - symbol: META
+    name: Meta Platforms
+    sector: Technology
+    description: "Facebook, Instagram, WhatsApp — social media and metaverse advertising powerhouse."
+  - symbol: NVDA
+    name: NVIDIA
+    sector: Technology
+    description: "GPU and AI chip leader. Dominant in data center AI training and inference."
+  - symbol: TSM
+    name: Taiwan Semiconductor
+    sector: Technology
+    description: "World's largest contract chipmaker. Manufactures for Apple, NVIDIA, AMD, and others."
+
+  # Finance
+  - symbol: JPM
+    name: JPMorgan Chase
+    sector: Financial
+    description: "Largest US bank by assets. Diversified across investment banking, consumer, and commercial."
+  - symbol: BAC
+    name: Bank of America
+    sector: Financial
+    description: "Second-largest US bank. Consumer banking leader with strong deposit base."
+  - symbol: GS
+    name: Goldman Sachs
+    sector: Financial
+    description: "Elite investment bank. Active in trading, advisory, and asset management."
+  - symbol: V
+    name: Visa
+    sector: Financial
+    description: "Global payments network. Toll-taker on digital payments with high margins."
+
+  # Healthcare
+  - symbol: UNH
+    name: UnitedHealth
+    sector: Healthcare
+    description: "Largest US health insurer. Also owns Optum health services and analytics."
+  - symbol: JNJ
+    name: Johnson & Johnson
+    sector: Healthcare
+    description: "Healthcare conglomerate — pharma, medical devices, and consumer health."
+  - symbol: LLY
+    name: Eli Lilly
+    sector: Healthcare
+    description: "Pharma leader with blockbuster GLP-1 weight loss drug Mounjaro/Zepbound."
+  - symbol: PFE
+    name: Pfizer
+    sector: Healthcare
+    description: "Major pharma company. COVID vaccine revenue declining, pipeline rebuilding."
+
+  # Consumer
+  - symbol: WMT
+    name: Walmart
+    sector: Consumer Staples
+    description: "World's largest retailer. Defensive staple with growing e-commerce presence."
+  - symbol: COST
+    name: Costco
+    sector: Consumer Staples
+    description: "Membership warehouse club. High renewal rates and defensive consumer model."
+  - symbol: MCD
+    name: McDonald's
+    sector: Consumer Discretionary
+    description: "Global fast-food giant. Franchise model with strong free cash flow generation."
+  - symbol: NKE
+    name: Nike
+    sector: Consumer Discretionary
+    description: "Global athletic footwear and apparel leader. Brand-driven premium pricing."
+
+  # Industrial / Energy
+  - symbol: CAT
+    name: Caterpillar
+    sector: Industrial
+    description: "Heavy equipment manufacturer. Proxy for global construction and mining cycles."
+  - symbol: BA
+    name: Boeing
+    sector: Industrial
+    description: "Aerospace and defense giant. Duopoly with Airbus in commercial aircraft."
+  - symbol: XOM
+    name: Exxon Mobil
+    sector: Energy
+    description: "Largest US integrated oil company. Upstream and downstream operations globally."
+  - symbol: CVX
+    name: Chevron
+    sector: Energy
+    description: "Second-largest US oil major. Strong Permian Basin position."
+
+  # Other notable
+  - symbol: DIS
+    name: Disney
+    sector: Communication
+    description: "Media and entertainment conglomerate — Disney+, parks, studios, and ESPN."
+  - symbol: NFLX
+    name: Netflix
+    sector: Communication
+    description: "Streaming video pioneer. Global subscriber base with original content strategy."
+  - symbol: CRM
+    name: Salesforce
+    sector: Technology
+    description: "Cloud CRM market leader. Enterprise SaaS with recurring revenue model."
+  - symbol: ADBE
+    name: Adobe
+    sector: Technology
+    description: "Creative software monopoly — Photoshop, Illustrator, and enterprise document tools."
+  - symbol: INTC
+    name: Intel
+    sector: Technology
+    description: "Legacy chipmaker rebuilding with foundry strategy. Facing competitive headwinds."
+  - symbol: AMD
+    name: AMD
+    sector: Technology
+    description: "Rising chip competitor — gaining server and laptop share from Intel and NVIDIA."
+
+# FRED API Series
+fred_series:
+  yield_curve: T10Y2Y
+  fed_funds: FEDFUNDS
+  cpi: CPIAUCSL
